@@ -188,29 +188,26 @@ void PlayerInit(Player *p, const char *spritePath, Vector2 start, bool active, f
     p->som.pulo = efeitosSonoros.pulo;
 }
 
-void PlayerUpdate(Player *p, float dt, Rectangle block1, Rectangle block2)
+void PlayerUpdate(Player *p, float dt, Rectangle block1, Rectangle block2, Entrada entrada)
 {   
     float dx = 0;
     p->isMoving = false;
 
     // movimentacao do personagem
-    if(p->isActive){
-        if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)){
-            dx += p->speed * dt;
-            p->isLeft = false;
-            p->isMoving = true;
-        }
-        if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) {
-            dx -= p->speed * dt;
-            p->isLeft = true;
-            p->isMoving = true;
-        }
-
-        if((IsKeyPressed(KEY_UP) || IsKeyDown(KEY_W)) && p->isGround) {
-            p->velY = -p->jumpForce;
-            p->isGround = false;
-            PlaySound(p->som.pulo);
-        }
+    if (entrada.direita){
+        dx += p->speed * dt;
+        p->isLeft = false;
+        p->isMoving = true;
+    }
+    if (entrada.esquerda) {
+        dx -= p->speed * dt;
+        p->isLeft = true;
+        p->isMoving = true;
+    }
+    if(entrada.pulo && p->isGround) {
+        p->velY = -p->jumpForce;
+        p->isGround = false;
+        PlaySound(p->som.pulo);
     }
 
     p->posAntes.x = p->pos.x; // salva a posição x antes de atualizar

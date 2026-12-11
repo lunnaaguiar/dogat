@@ -130,16 +130,28 @@ void AttractModeDraw(const Attract *attract){
     PlayerDraw(&attract->cat);
 
     int titulo = (1280 - MeasureText("DOGAT", 50)) /2;
-    int texto = (1280 - MeasureText("- Aperte ENTER para iniciar -", 22)) /2;
-    DrawText("DOGAT", titulo, 680, 50, WHITE);
-    if ( (int) GetTime() %2 == 0) DrawText("- Aperte ENTER para iniciar -", texto, 736, 22, WHITE);
+    int texto = (1280 - MeasureText("- Aperte ENTER para iniciar modo solo -", 22)) /2;
+    int textoMulti = (1280 - MeasureText("- Aperte M para modo multiplayer -", 22)) /2;
+    DrawText("DOGAT", titulo, 660, 50, WHITE);
+    if ( (int) GetTime() %2 == 0) DrawText("- Aperte ENTER para iniciar modo solo -", texto, 716, 22, WHITE);
+    if ( (int) GetTime() %2 == 0) DrawText("- Aperte M para modo multiplayer -", textoMulti, 742, 22, WHITE);
 }
 
 // 1 - PLAYING
 void PlayingUpdate(Jogo *jogo, float dt)
 {
+    Entrada WASD, SETAS;
+    // GATO WASD
+    // CACHORRO SETAS
+    ;
+
+    Entrada entradaDog = {0};    // tudo false
+    Entrada entradaCat = {0};
+
+    LerWASD(&WASD);
+    LerSetas(&SETAS);
+    
     jogo->tempo += dt;
-    // obs: inserir função de salvar tempo depois
 
     // alternar entre personagens
     if (IsKeyPressed(KEY_SPACE))
@@ -150,10 +162,10 @@ void PlayingUpdate(Jogo *jogo, float dt)
         jogo->tempoTroca = 0.5; // add 2s
     }
 
-    if(jogo->tempoTroca > 0){
+    if(jogo->tempoTroca > 0){ // seta de troca de personagem
         jogo->tempoTroca -= dt;
         
-        if(jogo->dog.isActive){
+        if(jogo->dog.isActive){ // posição da setinha
             jogo->seta.x = jogo->dog.pos.x - 10;
             jogo->seta.y = jogo->dog.pos.y - 68;
         }else{
@@ -162,9 +174,25 @@ void PlayingUpdate(Jogo *jogo, float dt)
         }
     }
 
+    if(jogo->doisJogadores){
+        entradaCat = WASD;
+        entradaDog = SETAS;
+    }else{
+        if(jogo->dog.isActive){
+            entradaDog.direita  = WASD.direita  || SETAS.direita;
+            entradaDog.esquerda = WASD.esquerda || SETAS.esquerda;
+            entradaDog.pulo     = WASD.pulo     || SETAS.pulo;
+        }else{
+            entradaCat.direita  = WASD.direita  || SETAS.direita;
+            entradaCat.esquerda = WASD.esquerda || SETAS.esquerda;
+            entradaCat.pulo     = WASD.pulo     || SETAS.pulo;
+        }
+    }
+
+
     // player update
-    PlayerUpdate(&jogo->dog, dt, jogo->catBlock, jogo->dogBlock);
-    PlayerUpdate(&jogo->cat, dt, jogo->catBlock, jogo->dogBlock);
+    PlayerUpdate(&jogo->dog, dt, jogo->catBlock, jogo->dogBlock, entradaDog);
+    PlayerUpdate(&jogo->cat, dt, jogo->catBlock, jogo->dogBlock, entradaCat);
 
     // colisão e interação com objetos
     CaixaUpdate(&jogo->caixa, dt);
@@ -266,6 +294,30 @@ void PlayingDraw(Jogo *jogo)
     ScoreRankDraw(&jogo->score);
 
     // EndDrawing(); // finaliza
+}
+
+    // ler teclado
+
+void LerSetas(Entrada * entrada){
+    if(IsKeyDown(KEY_LEFT)) entrada->esquerda = true;
+    else entrada->esquerda = false;
+    
+    if(IsKeyDown(KEY_RIGHT)) entrada->direita = true;
+    else entrada->direita = false;
+    
+    if(IsKeyPressed(KEY_UP)) entrada->pulo = true;
+    else entrada->pulo = false;
+}
+
+void LerWASD(Entrada *entrada){
+    if(IsKeyDown(KEY_A)) entrada->esquerda = true;
+    else entrada->esquerda = false;
+    
+    if(IsKeyDown(KEY_D)) entrada->direita = true;
+    else entrada->direita = false;
+    
+    if(IsKeyPressed(KEY_W)) entrada->pulo = true;
+    else entrada->pulo = false;
 }
 
 // 2 - VICTORY
