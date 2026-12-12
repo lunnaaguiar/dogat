@@ -3,6 +3,11 @@
 
 #include "raylib.h"
 #include <stdbool.h>
+typedef struct{
+    bool esquerda;
+    bool direita;
+    bool pulo;
+}Entrada;
 
 typedef struct {
     Sound pulo;
@@ -44,7 +49,7 @@ typedef struct {
 // personagem, onde ele spawna, tamanho do sprite e se ele começa ativo ou não
 void PlayerInit(Player *p, const char *spritePath, Vector2 start, bool active, float escala, Vector2 hitboxTam, Sons efeitosSonoros);
 //Declaração das funções para usar no player.c
-void PlayerUpdate(Player *p, float dt, Rectangle block1, Rectangle block2);
+void PlayerUpdate(Player *p, float dt, Rectangle block1, Rectangle block2, Entrada entrada);
 void PlayerDraw(const Player *p);
 void CarregarGato(Player * dog, Player * cat);
 
