@@ -114,7 +114,7 @@ int main(void) {
         {
         case ATTRACT_MODE:
             if (IsKeyPressed(KEY_ENTER)) estadoAtual = PLAYING;
-            if (IsKeyPressed(KEY_W)){
+            if (IsKeyPressed(KEY_M)){
                 jogo.doisJogadores = true;
                 estadoAtual = PLAYING;
             } 
