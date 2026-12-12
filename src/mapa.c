@@ -17,7 +17,7 @@ MapaConfig configMapa;
 MapExits exits;
 
 int MapaCount(void) {
-    return 4;
+    return 5;
 }
 
 bool MapaLoad(int index) {
@@ -104,6 +104,33 @@ bool MapaLoad(int index) {
                 .box = {700, 590, 100, 100},
 
                 .waterPuddle = {475, 600, 300, 10},
+                
+                .catBlockIniPos = 480,
+                .catBlockDestinyPos = 610,
+                .dogBlockIniPos = 270,
+                .dogBlockDestinyPos = 55,
+
+                .catBlock = {259, 480, 60, 150}, //(x, y, width, height)
+                .dogBlock = {259, 270, 60, 150},
+
+                .catButton = {120, 590, 64, 64},
+                .dogButton = {400, 590, 64, 64},
+            };
+
+            exits.catExit = (Rectangle){1200, 320, 64, 64};
+            exits.dogExit = (Rectangle){1100, 320, 64, 64};
+            break;
+
+        case 5:
+            memcpy(mapa, MAPA6, sizeof(mapa));
+
+            configMapa = (MapaConfig){
+                .dogSpawn = {100, 570},
+                .catSpawn = {100, 480},
+
+                // .box = {700, 590, 100, 100},
+
+                // .waterPuddle = {475, 600, 300, 10},
                 
                 .catBlockIniPos = 480,
                 .catBlockDestinyPos = 610,

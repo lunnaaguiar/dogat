@@ -162,7 +162,11 @@ void PlayingUpdate(Jogo *jogo, float dt)
         jogo->tempoTroca = 0.5; // add 2s
     }
 
-    if(jogo->tempoTroca > 0){ // seta de troca de personagem
+    if(jogo->doisJogadores){
+        entradaCat = WASD;
+        entradaDog = SETAS;
+    }else{
+        if(jogo->tempoTroca > 0){ // seta de troca de personagem
         jogo->tempoTroca -= dt;
         
         if(jogo->dog.isActive){ // posição da setinha
@@ -173,11 +177,6 @@ void PlayingUpdate(Jogo *jogo, float dt)
             jogo->seta.y = jogo->cat.pos.y - 60;
         }
     }
-
-    if(jogo->doisJogadores){
-        entradaCat = WASD;
-        entradaDog = SETAS;
-    }else{
         if(jogo->dog.isActive){
             entradaDog.direita  = WASD.direita  || SETAS.direita;
             entradaDog.esquerda = WASD.esquerda || SETAS.esquerda;
