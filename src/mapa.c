@@ -7,6 +7,7 @@
 #include "data/maps/mapa3.h"
 #include "data/maps/mapa4.h"
 #include "data/maps/mapa5.h"
+#include "data/maps/mapa6.h"
 
 // MAPA DE TESTE 
 int mapa[MAP_H][MAP_W];
